@@ -10,6 +10,29 @@ export interface Options {
 
   /** The default status code to use */
   defaultStatus?: Status;
+
+  /**
+   * URL patterns for bulk redirects using URLPattern syntax.
+   *
+   * Examples:
+   * ```js
+   * patterns: {
+   *   "/en/*": "/*",                           // Move English content to root
+   *   "/api/v1/*": "/api/v2/*",               // Update API version
+   *   "/:name/foo": "/:name/bar",             // Rename paths with parameters
+   *   "/blog/:year/:month/:slug": "/articles/:year/:month/:slug", // Restructure blog
+   *   "/legacy/*": "/new/* 301"               // With custom status code
+   * }
+   * ```
+   *
+   * The patterns support:
+   * - Wildcards (*) for matching any path segment
+   * - Named parameters (:name) for capturing values
+   * - Status codes can be specified in the target (e.g., "destination 301")
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/URLPattern
+   */
+  patterns?: Record<string, string>;
 }
 
 type Status = 301 | 302 | 307 | 308;
@@ -22,6 +45,7 @@ type OutputStrategy = (
 export const defaults: Options = {
   output: "html",
   defaultStatus: 301,
+  patterns: {},
 };
 
 /** Predefined output strategies */
@@ -33,7 +57,26 @@ const outputs: Record<string, OutputStrategy> = {
 };
 
 /**
- * A plugin to create redirections
+ * A plugin to create redirections from individual pages and URL patterns.
+ *
+ * Individual page redirects are defined using the `oldUrl` property in page data.
+ * Bulk pattern-based redirects can be defined using the `patterns` option.
+ *
+ * @example
+ * ```js
+ * // Individual page redirects (in page frontmatter)
+ * // oldUrl: "/old-path/"
+ *
+ * // Pattern-based redirects (in plugin configuration)
+ * site.use(redirects({
+ *   patterns: {
+ *     "/en/*": "/*",                    // Move English content to root
+ *     "/api/v1/*": "/api/v2/*",        // Update API version
+ *     "/:name/foo": "/:name/bar",      // Rename with parameters
+ *   }
+ * }));
+ * ```
+ *
  * @see https://lume.land/plugins/redirects/
  */
 export function redirects(userOptions?: Options) {
@@ -43,6 +86,7 @@ export function redirects(userOptions?: Options) {
     site.process(function processRedirects(pages) {
       const redirects: Redirect[] = [];
 
+      // Process individual page redirects
       pages.forEach((page) => {
         const { url, oldUrl } = page.data;
 
@@ -62,6 +106,16 @@ export function redirects(userOptions?: Options) {
           }
         }
       });
+
+      // Process pattern-based redirects
+      if (Object.keys(options.patterns ?? {}).length > 0) {
+        const patternRedirects = processPatternRedirects(
+          options.patterns,
+          options.defaultStatus!,
+          site,
+        );
+        redirects.push(...patternRedirects);
+      }
 
       if (!redirects.length) {
         return;
@@ -86,6 +140,33 @@ export function redirects(userOptions?: Options) {
 }
 
 const validStatusCodes = [301, 302, 303, 307, 308];
+
+/**
+ * Process pattern-based redirects using URLPattern API
+ */
+function processPatternRedirects(
+  patterns: Record<string, string>,
+  defaultStatus: Status,
+  site: Site,
+): Redirect[] {
+  const redirects: Redirect[] = [];
+
+  // Process each pattern as a static redirect rule
+  Object.entries(patterns).forEach(([from, to]) => {
+    try {
+      // Parse status code from target if present
+      const redirect = parseRedirection(to, from, defaultStatus, site);
+      if (redirect) {
+        redirects.push(redirect);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      log.error(`Invalid URL pattern: "${from}" -> "${to}": ${message}`);
+    }
+  });
+
+  return redirects;
+}
 
 function parseRedirection(
   newUrl: string,

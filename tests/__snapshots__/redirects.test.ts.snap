@@ -905,3 +905,1725 @@ snapshot[`redirects plugin for json 3`] = `
   },
 ]
 `;
+
+snapshot[`redirects plugin with URL patterns 1`] = `
+{
+  formats: [
+    {
+      engines: 0,
+      ext: ".page.toml",
+      isPage: true,
+      loader: [AsyncFunction: toml],
+    },
+    {
+      engines: 1,
+      ext: ".page.ts",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".page.js",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 0,
+      ext: ".page.jsonc",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 0,
+      ext: ".page.json",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".json",
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".jsonc",
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 1,
+      ext: ".md",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".markdown",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".js",
+      loader: [AsyncFunction: module],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".ts",
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".vento",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".vto",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: toml],
+      engines: 0,
+      ext: ".toml",
+      loader: [AsyncFunction: toml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yaml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+  ],
+  src: [
+    "/",
+    "/page1.vto",
+    "/page2.vto",
+  ],
+}
+`;
+
+snapshot[`redirects plugin with URL patterns 2`] = `[]`;
+
+snapshot[`redirects plugin with URL patterns 3`] = `
+[
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/:name/bar">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/:name/bar">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "foo",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/:name/bar">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/:name/bar">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/:name/foo",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/api/v2/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/api/v2/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "*",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/api/v2/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/api/v2/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/api/v1/*",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/articles/:year/:month/:slug">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/articles/:year/:month/:slug">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: ":slug",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/articles/:year/:month/:slug">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/articles/:year/:month/:slug">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/blog/:year/:month/:slug",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "*",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/en/*",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page1/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page1/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "old-page1",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page1/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page1/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/old-page1/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "old-page2",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/old-page2/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="1; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "other-old-page2",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="1; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/other-old-page2/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 1",
+    data: {
+      basename: "page1",
+      children: "Page 1",
+      content: "Page 1",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "/old-page1/",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page1/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page1",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 2
+",
+    data: {
+      basename: "page2",
+      children: "Page 2
+",
+      content: "Page 2
+",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "Array(2)",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page2/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page2",
+      remote: undefined,
+    },
+  },
+]
+`;
+
+snapshot[`redirects plugin with URL patterns for netlify 1`] = `
+{
+  formats: [
+    {
+      engines: 0,
+      ext: ".page.toml",
+      isPage: true,
+      loader: [AsyncFunction: toml],
+    },
+    {
+      engines: 1,
+      ext: ".page.ts",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".page.js",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 0,
+      ext: ".page.jsonc",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 0,
+      ext: ".page.json",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".json",
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".jsonc",
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 1,
+      ext: ".md",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".markdown",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".js",
+      loader: [AsyncFunction: module],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".ts",
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".vento",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".vto",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: toml],
+      engines: 0,
+      ext: ".toml",
+      loader: [AsyncFunction: toml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yaml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+  ],
+  src: [
+    "/",
+    "/page1.vto",
+    "/page2.vto",
+  ],
+}
+`;
+
+snapshot[`redirects plugin with URL patterns for netlify 2`] = `[]`;
+
+snapshot[`redirects plugin with URL patterns for netlify 3`] = `
+[
+  {
+    content: "/:name/foo /:name/bar 301
+/docs/:version/guide/:section /documentation/:version/:section 301
+/en/* /* 301
+/old-page1/ /page1/ 301
+/old-page2/ /page2/ 301
+/other-old-page2/ /page2/ 307
+",
+    data: {
+      basename: "_redirects",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      url: "/_redirects",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 1",
+    data: {
+      basename: "page1",
+      children: "Page 1",
+      content: "Page 1",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "/old-page1/",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page1/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page1",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 2
+",
+    data: {
+      basename: "page2",
+      children: "Page 2
+",
+      content: "Page 2
+",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "Array(2)",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page2/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page2",
+      remote: undefined,
+    },
+  },
+]
+`;
+
+snapshot[`redirects plugin with URL patterns for vercel 1`] = `
+{
+  formats: [
+    {
+      engines: 0,
+      ext: ".page.toml",
+      isPage: true,
+      loader: [AsyncFunction: toml],
+    },
+    {
+      engines: 1,
+      ext: ".page.ts",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".page.js",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 0,
+      ext: ".page.jsonc",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 0,
+      ext: ".page.json",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".json",
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".jsonc",
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 1,
+      ext: ".md",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".markdown",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".js",
+      loader: [AsyncFunction: module],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".ts",
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".vento",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".vto",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: toml],
+      engines: 0,
+      ext: ".toml",
+      loader: [AsyncFunction: toml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yaml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+  ],
+  src: [
+    "/",
+    "/page1.vto",
+    "/page2.vto",
+  ],
+}
+`;
+
+snapshot[`redirects plugin with URL patterns for vercel 2`] = `[]`;
+
+snapshot[`redirects plugin with URL patterns for vercel 3`] = `
+[
+  {
+    content: "Page 1",
+    data: {
+      basename: "page1",
+      children: "Page 1",
+      content: "Page 1",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "/old-page1/",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page1/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page1",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 2
+",
+    data: {
+      basename: "page2",
+      children: "Page 2
+",
+      content: "Page 2
+",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "Array(2)",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page2/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page2",
+      remote: undefined,
+    },
+  },
+  {
+    content: '{
+  "redirects": [
+    {
+      "source": "/:name/foo",
+      "destination": "/:name/bar",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/*",
+      "destination": "/*",
+      "statusCode": 301
+    },
+    {
+      "source": "/old-page1/",
+      "destination": "/page1/",
+      "statusCode": 301
+    },
+    {
+      "source": "/old-page2/",
+      "destination": "/page2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/other-old-page2/",
+      "destination": "/page2/",
+      "statusCode": 307
+    },
+    {
+      "source": "/user/:id/profile",
+      "destination": "/users/:id",
+      "statusCode": 301
+    }
+  ]
+}',
+    data: {
+      basename: "vercel",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      url: "/vercel.json",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+]
+`;
+
+snapshot[`redirects plugin with mixed redirects and patterns 1`] = `
+{
+  formats: [
+    {
+      engines: 0,
+      ext: ".page.toml",
+      isPage: true,
+      loader: [AsyncFunction: toml],
+    },
+    {
+      engines: 1,
+      ext: ".page.ts",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".page.js",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 0,
+      ext: ".page.jsonc",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 0,
+      ext: ".page.json",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".json",
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".jsonc",
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 1,
+      ext: ".md",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".markdown",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".js",
+      loader: [AsyncFunction: module],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".ts",
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".vento",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".vto",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: toml],
+      engines: 0,
+      ext: ".toml",
+      loader: [AsyncFunction: toml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yaml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+  ],
+  src: [
+    "/",
+    "/page1.vto",
+    "/page2.vto",
+  ],
+}
+`;
+
+snapshot[`redirects plugin with mixed redirects and patterns 2`] = `[]`;
+
+snapshot[`redirects plugin with mixed redirects and patterns 3`] = `
+[
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/:name/bar">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/:name/bar">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "foo",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/:name/bar">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/:name/bar">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/:name/foo",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "*",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/en/*",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/new/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/new/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "*",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/new/*">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/new/*">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/legacy/*",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page1/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page1/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "old-page1",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page1/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page1/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/old-page1/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "old-page2",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/old-page2/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="1; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "other-old-page2",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="1; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/other-old-page2/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 1",
+    data: {
+      basename: "page1",
+      children: "Page 1",
+      content: "Page 1",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "/old-page1/",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page1/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page1",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 2
+",
+    data: {
+      basename: "page2",
+      children: "Page 2
+",
+      content: "Page 2
+",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "Array(2)",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page2/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page2",
+      remote: undefined,
+    },
+  },
+]
+`;
+
+snapshot[`redirects plugin with patterns and status codes 1`] = `
+{
+  formats: [
+    {
+      engines: 0,
+      ext: ".page.toml",
+      isPage: true,
+      loader: [AsyncFunction: toml],
+    },
+    {
+      engines: 1,
+      ext: ".page.ts",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".page.js",
+      isPage: true,
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 0,
+      ext: ".page.jsonc",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 0,
+      ext: ".page.json",
+      isPage: true,
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".json",
+      loader: [AsyncFunction: json],
+    },
+    {
+      dataLoader: [AsyncFunction: json],
+      engines: 0,
+      ext: ".jsonc",
+      loader: [AsyncFunction: json],
+    },
+    {
+      engines: 1,
+      ext: ".md",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".markdown",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".js",
+      loader: [AsyncFunction: module],
+    },
+    {
+      dataLoader: [AsyncFunction: module],
+      engines: 1,
+      ext: ".ts",
+      loader: [AsyncFunction: module],
+    },
+    {
+      engines: 1,
+      ext: ".vento",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      engines: 1,
+      ext: ".vto",
+      isPage: true,
+      loader: [AsyncFunction: text],
+    },
+    {
+      dataLoader: [AsyncFunction: toml],
+      engines: 0,
+      ext: ".toml",
+      loader: [AsyncFunction: toml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yaml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+    {
+      dataLoader: [AsyncFunction: yaml],
+      engines: 0,
+      ext: ".yml",
+      isPage: true,
+      loader: [AsyncFunction: yaml],
+    },
+  ],
+  src: [
+    "/",
+    "/page1.vto",
+    "/page2.vto",
+  ],
+}
+`;
+
+snapshot[`redirects plugin with patterns and status codes 2`] = `[]`;
+
+snapshot[`redirects plugin with patterns and status codes 3`] = `
+[
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/not-found 410">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/not-found 410">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: ":id",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/not-found 410">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/not-found 410">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/gone/:id",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page1/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page1/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "old-page1",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page1/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page1/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/old-page1/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "old-page2",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/old-page2/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="1; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "other-old-page2",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="1; url=/page2/">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/page2/">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/other-old-page2/",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 1",
+    data: {
+      basename: "page1",
+      children: "Page 1",
+      content: "Page 1",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "/old-page1/",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page1/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page1",
+      remote: undefined,
+    },
+  },
+  {
+    content: "Page 2
+",
+    data: {
+      basename: "page2",
+      children: "Page 2
+",
+      content: "Page 2
+",
+      date: [],
+      mergedKeys: [
+        "tags",
+      ],
+      oldUrl: "Array(2)",
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      paginate: "paginate",
+      search: [],
+      tags: "Array(0)",
+      url: "/page2/",
+    },
+    src: {
+      ext: ".vto",
+      path: "/page2",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/moved/:path 301">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/moved/:path 301">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: ":path",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/moved/:path 301">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/moved/:path 301">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/permanent/:path",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+  {
+    content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/new-location/* 302">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/new-location/* 302">Click here if you are not redirected.</a>
+</body>
+</html>',
+    data: {
+      basename: "*",
+      content: '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <meta http-equiv="refresh" content="0; url=/new-location/* 302">
+</head>
+<body>
+  <h1>Redirecting…</h1>
+  <a href="/new-location/* 302">Click here if you are not redirected.</a>
+</body>
+</html>',
+      page: [
+        "src",
+        "data",
+        "isCopy",
+      ],
+      unlisted: true,
+      url: "/temporary/*",
+    },
+    src: {
+      ext: "",
+      path: "",
+      remote: undefined,
+    },
+  },
+]
+`;
